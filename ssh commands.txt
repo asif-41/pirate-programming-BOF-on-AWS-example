@@ -1,0 +1,21 @@
+connect:
+	ssh -i pem_file_path ec2-user@public_dns
+	ssh -i "pirate_programming_ubuntu_pem.pem" ubuntu@ec2-3-88-27-9.compute-1.amazonaws.com
+
+setup:
+	sudo apt-get update
+	sudo apt-get upgrade
+	sudo apt-get install gdb
+	sudo apt-get install g++
+
+upload file to ec2 instance:
+	mkdir pirate_programming_solution
+	scp -i pirate_programming_ubuntu_pem.pem solution/pirate-boarding.c ubuntu@ec2-3-88-27-9.compute-1.amazonaws.com:/home/ubuntu/pirate_programming_solution
+	scp -i pirate_programming_ubuntu_pem.pem solution/pirate-print.c ubuntu@ec2-3-88-27-9.compute-1.amazonaws.com:/home/ubuntu/pirate_programming_solution
+	
+running c file:
+	g++ -g -fno-stack-protector -o pirate-boarding pirate-boarding.c
+	./pirate-boarding
+
+	g++ -fno-stack-protector -g -o pirate-print pirate-print.c
+	

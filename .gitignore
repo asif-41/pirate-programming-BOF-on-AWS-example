@@ -1,0 +1,27 @@
+# Ignore compiled binaries
+# *.exe
+*.out
+*.o
+
+# Ignore OS files
+Thumbs.db
+.DS_Store
+
+# Ignore build folders
+build/
+bin/
+
+# Ignore editors and IDE files
+.vscode/
+.idea/
+*.swp
+
+# Ignore sensitive files / credentials
+aws_cred.txt
+*.pem
+
+# Ignore PDFs and other large artifacts (optional)
+# *.pdf
+
+# Ignore other generated files
+*.log
